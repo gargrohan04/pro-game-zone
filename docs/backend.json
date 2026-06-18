@@ -1,0 +1,91 @@
+
+{
+  "entities": {
+    "Station": {
+      "title": "Station",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "hourlyRate": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "running", "paused"] },
+        "currentSession": { "$ref": "#/backend/entities/ActiveSession" }
+      }
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "type": "object",
+      "properties": {
+        "players": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "startTime": { "type": "number" },
+        "lastPauseTime": { "type": "number" },
+        "totalPausedTime": { "type": "number" },
+        "elapsedSeconds": { "type": "number" }
+      }
+    },
+    "CompletedSession": {
+      "title": "CompletedSession",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "stationId": { "type": "string" },
+        "stationName": { "type": "string" },
+        "players": { "type": "array", "items": { "type": "string" } },
+        "payments": { "type": "array", "items": { "$ref": "#/backend/entities/PlayerPayment" } },
+        "notes": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "revenue": { "type": "number" },
+        "paymentMethod": { "type": "string" }
+      }
+    },
+    "PlayerPayment": {
+      "title": "PlayerPayment",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "amount": { "type": "number" }
+      }
+    },
+    "PlayerLedger": {
+      "title": "PlayerLedger",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "entries": { "type": "array", "items": { "$ref": "#/backend/entities/CreditEntry" } },
+        "totalBalance": { "type": "number" }
+      }
+    },
+    "CreditEntry": {
+      "title": "CreditEntry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["debt", "payment"] },
+        "sessionId": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": []
+  },
+  "firestore": {
+    "/users/staff-zone/stations/{stationId}": {
+      "schema": "Station",
+      "description": "Shared stations for all staff"
+    },
+    "/users/staff-zone/history/{sessionId}": {
+      "schema": "CompletedSession",
+      "description": "Shared session history for all staff"
+    },
+    "/users/staff-zone/ledgers/{playerName}": {
+      "schema": "PlayerLedger",
+      "description": "Shared customer ledgers for all staff"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 260 20% 5%;
+    --foreground: 210 20% 98%;
+    --card: 260 20% 8%;
+    --card-foreground: 210 20% 98%;
+    --popover: 260 20% 8%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 100% 71%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 260 15% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 258 90% 66%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 15% 15%;
+    --input: 260 15% 15%;
+    --ring: 258 90% 66%;
+    --radius: 0.75rem;
+    --chart-1: 258 90% 66%;
+    --chart-2: 225 100% 71%;
+    --chart-3: 180 100% 50%;
+    --chart-4: 300 100% 50%;
+    --chart-5: 60 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+.running-glow {
+  box-shadow: 0 0 15px 2px rgba(139, 92, 246, 0.3);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 15px 2px rgba(139, 92, 246, 0.2); }
+  50% { box-shadow: 0 0 25px 5px rgba(139, 92, 246, 0.4); }
+  100% { box-shadow: 0 0 15px 2px rgba(139, 92, 246, 0.2); }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

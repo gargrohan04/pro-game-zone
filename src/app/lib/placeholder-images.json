@@ -1,0 +1,29 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "pool-table",
+      "description": "Professional pool table with green felt",
+      "imageUrl": "https://picsum.photos/seed/pool1/400/300",
+      "imageHint": "pool table"
+    },
+    {
+      "id": "ps5-console",
+      "description": "PlayStation 5 console and controller",
+      "imageUrl": "https://picsum.photos/seed/ps5/400/300",
+      "imageHint": "ps5 console"
+    },
+    {
+      "id": "vr-gaming",
+      "description": "Virtual reality headset and controllers",
+      "imageUrl": "https://picsum.photos/seed/vr1/400/300",
+      "imageHint": "vr gaming"
+    },
+    {
+      "id": "racing-sim",
+      "description": "Racing simulator steering wheel and pedals",
+      "imageUrl": "https://picsum.photos/seed/race1/400/300",
+      "imageHint": "racing simulator"
+    }
+  ]
+}
